@@ -50,10 +50,17 @@ if ! mkdir -p "$DATA_DIR" || ! printf '' > "$REMOTE_KEYS_FILE"; then
     exit 1
 fi
 
+# The validator queries every listed beacon node all the time (active-active),
+# so the backup nodes are appended to the local one.
+BEACON_REST_API_PROVIDER="${BEACON_API_URL}"
+if [ -n "${BACKUP_BEACON_NODES}" ]; then
+    BEACON_REST_API_PROVIDER="${BEACON_REST_API_PROVIDER},${BACKUP_BEACON_NODES}"
+fi
+
 FLAGS="--datadir=$DATA_DIR \
     --wallet-dir=$WALLET_DIR \
     --monitoring-host=0.0.0.0 \
-    --beacon-rest-api-provider=${BEACON_API_URL} \
+    --beacon-rest-api-provider=${BEACON_REST_API_PROVIDER} \
     --beacon-rpc-provider=${BEACON_DOMAIN}:4000 \
     --validators-external-signer-url=$SIGNER_API_URL \
     --validators-external-signer-key-file=$REMOTE_KEYS_FILE \
