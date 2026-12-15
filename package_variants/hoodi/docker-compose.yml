@@ -3,6 +3,7 @@ services:
   beacon-chain:
     build:
       args:
+        UPSTREAM_VERSION: v7.4.1-rc.0
         NETWORK: hoodi
         P2P_TCP_PORT: 14603
         P2P_UDP_PORT: 14603
@@ -15,6 +16,7 @@ services:
   validator:
     build:
       args:
+        UPSTREAM_VERSION: v7.4.1-rc.0
         NETWORK: hoodi
         BEACON_RPC_PROVIDER: "beacon-chain.prysm-hoodi.dappnode:4000"
         BEACON_RPC_GATEWAY_PROVIDER: "beacon-chain.prysm-hoodi.dappnode:3500"
