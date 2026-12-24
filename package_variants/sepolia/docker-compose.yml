@@ -13,6 +13,8 @@ services:
       CORSDOMAIN: "*"
       CHECKPOINT_SYNC_URL: "https://checkpoint-sync-sepolia.dappnode.net"
   validator:
+    # The entrypoint exits right away with code 0 on Sepolia, unless-stopped would restart it forever
+    restart: on-failure
     build:
       args:
         NETWORK: sepolia
