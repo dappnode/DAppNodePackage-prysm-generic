@@ -31,5 +31,6 @@ services:
       EXTRA_OPTS: ""
       FEE_RECIPIENT_ADDRESS: "0x0000000000000000000000000000000000000000"
       VERBOSITY: info
+      BACKUP_BEACON_NODES: ""
 volumes:
   beacon-chain-data: {}
